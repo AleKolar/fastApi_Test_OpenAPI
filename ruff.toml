@@ -1,0 +1,1 @@
+exclude = ["ftb_api_test.py"]

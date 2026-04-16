@@ -1,12 +1,9 @@
-# test_post_flights_only.py
+# ftb_api_test.py
 import os
 
 import requests
 from requests.auth import HTTPBasicAuth
 import json
-import random
-import string
-from datetime import datetime, timedelta
 
 
 class PostFlightsTester:
@@ -43,8 +40,8 @@ class PostFlightsTester:
                 try:
                     error_data = response.json()
                     print(f"   Ошибка: {json.dumps(error_data, ensure_ascii=False, indent=2)}")
-                except:
-                    print(f"   Ответ: {response.text[:200]}...")
+                except Exception as e:
+                    print(f"   Ответ: {response.text[:200]}...{e}")
 
     def run_test(self, test_func, *args):
         """Запуск теста с обработкой исключений"""
