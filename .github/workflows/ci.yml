@@ -66,4 +66,4 @@ jobs:
       - name: Run API tests (PostFlightsTester)
         env:
           API_BASE_URL: http://127.0.0.1:8000
-        run: python test_post_flights_only.py
+        run: python ftb_api_test.py
