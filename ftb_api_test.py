@@ -1,4 +1,6 @@
 # test_post_flights_only.py
+import os
+
 import requests
 from requests.auth import HTTPBasicAuth
 import json
@@ -9,10 +11,11 @@ from datetime import datetime, timedelta
 
 class PostFlightsTester:
     """Только тестирование POST /api/v0/flights"""
-
     def __init__(self):
-        self.base_url = "http://localhost:8245"
+        self.base_url = os.getenv('API_BASE_URL', 'http://localhost:8245')
         self.api_url = f"{self.base_url}/api/v0/flights"
+        # self.base_url = "http://localhost:8245"
+        # self.api_url = f"{self.base_url}/api/v0/flights"
         self.auth = HTTPBasicAuth("john", "john123")
         self.session = requests.Session()
         self.session.auth = self.auth
