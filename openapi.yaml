@@ -1,0 +1,181 @@
+openapi: 3.0.0
+
+info:
+
+  title: Example API
+
+  version: 1.0.0
+
+  description: A sample API with four endpoints
+
+paths:
+
+  /users:
+
+    get:
+
+      summary: Get a list of all users
+
+      responses:
+
+        '200':
+
+          description: Successful response
+
+          content:
+
+            application/json:
+
+              example:
+
+                users:
+
+                  - id: 1
+
+                    name: Alice
+
+                  - id: 2
+
+                    name: Bob
+
+    post:
+
+      summary: Create a new user
+
+      requestBody:
+
+        content:
+
+          application/json:
+
+            example:
+
+              name: Charlie
+
+      responses:
+
+        '201':
+
+          description: User created successfully
+
+          content:
+
+            application/json:
+
+              example:
+
+                id: 3
+
+                name: Charlie
+
+  /users/{userId}:
+
+    get:
+
+      summary: Get user information by ID
+
+      parameters:
+
+        - name: userId
+
+          in: path
+
+          required: true
+
+          schema:
+
+            type: integer
+
+      responses:
+
+        '200':
+
+          description: Successful response
+
+          content:
+
+            application/json:
+
+              example:
+
+                id: 1
+
+                name: Alice
+
+        '404':
+
+          description: User not found
+
+    put:
+
+      summary: Update user information by ID
+
+      parameters:
+
+        - name: userId
+
+          in: path
+
+          required: true
+
+          schema:
+
+            type: integer
+
+      requestBody:
+
+        content:
+
+          application/json:
+
+            example:
+
+              name: Updated Alice
+
+      responses:
+
+        '200':
+
+          description: User updated successfully
+
+          content:
+
+            application/json:
+
+              example:
+
+                id: 1
+
+                name: Updated Alice
+
+        '404':
+
+          description: User not found
+
+  /users/{userId}/delete:
+
+    post:
+
+      summary: Delete user by ID
+
+      parameters:
+
+        - name: userId
+
+          in: path
+
+          required: true
+
+          schema:
+
+            type: integer
+
+      responses:
+
+        '200':
+
+          description: User deleted successfully
+
+        '404':
+
+          description: User not found

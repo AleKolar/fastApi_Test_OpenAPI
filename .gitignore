@@ -1,0 +1,33 @@
+@"
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+
+# Логи, базы, OS
+*.log
+*.db
+.DS_Store
+Thumbs.db
+
+# Ваши временные/тестовые файлы (если не хотите их в репозитории)
+QAengineer.jpeg
+bad_index.html
+custom.js
+index_1.html
+ftb_api_test.py   # если это временный тест, иначе уберите строку
+openapi.yaml      # если сгенерированный, иначе оставьте
+templates/        # если нужны, уберите строку
+"@ | Out-File -FilePath .gitignore -Encoding utf8

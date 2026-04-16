@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Диаграмма состояний задачи {{ name }}</h1>
+    🏁 Финальный рабочий код (вставляй как есть)
+<div class="mermaid">
+stateDiagram-v2
+    [*] --> READY: createTask()
+
+    READY --> RUNNING: scheduler selects task
+    RUNNING --> READY: preemption / yield
+
+    RUNNING --> BLOCKED: vTaskDelay() / wait event
+    BLOCKED --> READY: timeout / event
+
+    RUNNING --> SUSPENDED: vTaskSuspend()
+    READY --> SUSPENDED: vTaskSuspend()
+    BLOCKED --> SUSPENDED: vTaskSuspend()
+
+    SUSPENDED --> READY: xTaskResume()
+
+    RUNNING --> [*]: vTaskDelete()
+    READY --> [*]: vTaskDelete()
+    BLOCKED --> [*]: vTaskDelete()
+    SUSPENDED --> [*]: vTaskDelete()
+</div>
+</body>
+</html>
